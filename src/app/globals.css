@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Couleur du sport actif. Foot = vert. Les autres sports surchargeront --sport via data-sport. */
+:root {
+  --sport: #16a34a;
+  --sport-dark: #15803d;
+  --sport-soft: #dcfce7;
+  --background: #f8faf8;
+  --foreground: #0f172a;
+}
+
+[data-sport="foot5"] {
+  --sport: #16a34a;
+  --sport-dark: #15803d;
+  --sport-soft: #dcfce7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sport: var(--sport);
+  --color-sport-dark: var(--sport-dark);
+  --color-sport-soft: var(--sport-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
