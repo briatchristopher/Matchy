@@ -61,3 +61,17 @@ Autres sports, paiement en ligne/commissions, matching « Tinder », app native.
 8. Présences + score de fiabilité
 9. Stats admin + modération
 10. Passe finale : design, textes, tests sur téléphone
+
+## Décisions validées
+- Connexion : **Google en principal**, lien magique en secours (emails Supabase gratuits très limités).
+- Ville du joueur : **liste fixe de communes** autour d'Angers (table `cities`, lat/lng), pas de géocodage.
+- Fiabilité : un joueur sans match affiche **« Nouveau »** ; désistement après H-3 = absence.
+- Admin : l'utilisateur unique, via `profiles.is_admin` (mis à `true` à la main dans Supabase, non modifiable par l'appli).
+- Base de données : les migrations SQL vivent dans `supabase/migrations/` et sont exécutées à la main dans le SQL Editor (pas de CLI payante ni de mot de passe DB à partager).
+- Niveau/poste par sport dans `player_sports` (multisport), profil commun dans `profiles`.
+- Suppression de compte : RPC `delete_my_account()` (security definer), sans clé secrète.
+
+## Repères techniques
+- Next.js **16** : le middleware s'appelle **`proxy.ts`** (`src/proxy.ts`). Lire `node_modules/next/dist/docs/` avant d'utiliser une API inconnue.
+- Tailwind 4 via `@tailwindcss/turbopack` (règle `turbopack.rules` dans `next.config.ts` : ne pas l'écraser).
+- Production : https://matchy-wigk.vercel.app — Supabase : projet `kacvsgwuvmievgvmtqdi` (région UE).
