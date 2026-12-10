@@ -75,3 +75,5 @@ Autres sports, paiement en ligne/commissions, matching « Tinder », app native.
 - Next.js **16** : le middleware s'appelle **`proxy.ts`** (`src/proxy.ts`). Lire `node_modules/next/dist/docs/` avant d'utiliser une API inconnue.
 - Tailwind 4 via `@tailwindcss/turbopack` (règle `turbopack.rules` dans `next.config.ts` : ne pas l'écraser).
 - Production : https://matchy-wigk.vercel.app — Supabase : projet `kacvsgwuvmievgvmtqdi` (région UE).
+
+- **Droits explicites** : ce projet Supabase ne donne aucun droit par défaut sur les nouvelles tables. Chaque migration qui crée une table doit inclure ses `grant` (voir `0002_grants.sql`), en plus des règles RLS.
