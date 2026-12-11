@@ -5,6 +5,8 @@ import { Logo } from "@/components/Logo";
 import { BRAND } from "@/lib/brand";
 import { getProfile, getUser } from "@/lib/auth";
 import { levelLabel, positionLabel } from "@/lib/player";
+import { getMyUpcomingListings } from "@/lib/listings";
+import { ListingCard } from "@/components/ListingCard";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const user = await getUser();
@@ -12,6 +14,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   if (user) {
     const profile = await getProfile();
     if (!profile) redirect("/bienvenue");
+    const myListings = await getMyUpcomingListings(profile.id);
 
     return (
       <>
@@ -23,12 +26,40 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             {levelLabel(profile.sport?.level)}) · {profile.city?.name}, {profile.radius_km} km
           </p>
 
+          <Link
+            href="/annonces/nouvelle"
+            className="mt-6 flex items-center justify-between rounded-2xl bg-sport px-5 py-5 text-white shadow-sm active:scale-[0.99]"
+          >
+            <span>
+              <span className="block text-xl font-black">Il nous manque du monde</span>
+              <span className="block text-sm text-white/85">Publie une annonce en 30 secondes</span>
+            </span>
+            <span aria-hidden className="text-3xl">📣</span>
+          </Link>
+
+          {myListings.length > 0 && (
+            <section className="mt-8">
+              <h2 className="mb-3 text-lg font-bold">Mes annonces</h2>
+              <div className="space-y-3">
+                {myListings.map((l) => (
+                  <ListingCard key={l.id} listing={l} />
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="mt-8 rounded-2xl bg-sport-soft p-5 text-sport-dark">
-            <p className="font-bold">⚽ Les annonces arrivent bientôt</p>
+            <p className="font-bold">⚽ Les matchs près de chez toi arrivent bientôt</p>
             <p className="mt-1 text-sm">
-              Bientôt ici : les matchs où il manque du monde près de chez toi. Reste dans le coin !
+              Bientôt ici : les matchs où il manque du monde, à ton niveau. Reste dans le coin !
             </p>
           </div>
+
+          {profile.is_admin && (
+            <Link href="/admin/centres" className="mt-8 block text-center text-sm text-foreground/60 underline">
+              Admin · Gérer les centres
+            </Link>
+          )}
         </main>
       </>
     );

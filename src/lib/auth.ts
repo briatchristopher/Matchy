@@ -63,3 +63,10 @@ export async function getCities(): Promise<City[]> {
   return data ?? [];
 }
 
+
+/** Pages admin : profil + is_admin, sinon retour à l'accueil. */
+export async function requireAdmin(): Promise<Profile> {
+  const profile = await requireProfile();
+  if (!profile.is_admin) redirect("/");
+  return profile;
+}
